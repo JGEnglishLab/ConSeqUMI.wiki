@@ -42,7 +42,39 @@ Here you enter the path to the directory of `fastq` files that are outputs from 
 
 ## Output Directory Path
 ### Explanation of Output
-ConSeqUMI creates a new directory with a unique date and time in the directory name where all output files are written to. The contents of the directory are as follows:
+ConSeqUMI creates a new directory with a unique date and time in the directory name where all output files are written to. 
+
+#### General Chimera event description
+Chimeric events are identified when a second UMI pairing uses the same top UMI or same bottom UMI as a more-commonly-identified UMI pairing. For example, let's say the following top UMIs were identified and clustered (each column being the UMI, the number of reads, and the specific read identifiers, respectively).
+
+```
+umi1    10    1,2,3,4,5,6,7,8,9,10
+umi2    5    11,12,13,14,15
+umi5    5    16,17,18,19,20
+umi6    1    21
+```
+
+Similarly, the following bottom UMIs were identified and clustered:
+```
+umi3    8    1,2,3,4,5,6,11,12
+umi4    7    7,8,9,10,13,14,15,21
+umi7    5    16,17,18,19,20
+```
+
+When matching read indices between the top UMI clusters and bottom UMI clusters, you wind up with the following pairings.
+```
+umi1+umi3    6    1,2,3,4,5,6
+umi5+umi7    5    16,17,18,19,20
+umi1+umi4    4    7,8,9,10 (chimera)
+umi2+umi4    3    13,14,15
+umi2+umi3    2    11,12 (chimera)
+umi6+umi4    1    21 (chimera)
+```
+
+In the above matchings, you see that some UMIs appear in multiple pairs. For example, `umi1` is paired with `umi3`, but it is later also paired with `umi4`. In this case, the `umi1+umi4` pairing is considered a chimeric event, as the `umi1+umi3` pairing is more common. The `umi1+umi4` pairing therefore does NOT have a representative file in the `bin` output directory.
+
+#### Output Directory Content
+The contents of the directory are as follows:
 
 * Head directory (ends in `ConSeqUMI-umi-YYYYMMDD-HHMMSS`)
   * bins
@@ -61,31 +93,9 @@ Contents are described as following:
   * `Number of Reads`: The number of reads that had this top UMI/bottom UMI pairing.
   * `Read Identifiers`: The indices of the reads that had this top UMI/bottom UMI pairing, separated by "/" characters.
   * `Is A Chimera`: Indicates if the UMI pairing was determined to be a chimeric event. `0` indicates the pairing is NOT a chimeric event, `1` indicates that it is.
-
-Chimeric events are identified when a second UMI pairing uses the same top UMI or same bottom UMI as a more-commonly-identified UMI pairing. For example, let's say the following top UMIs were identified and clustered (each column being the UMI, the number of reads, and the specific read identifiers, respectively):
-
-```
-umi1    10    1,2,3,4,5,6,7,8,9,10
-umi2    5    11,12,13,14,15
-umi5    5    16,17,18,19,20
-umi6    1    21
-```
-
-Similarly, the following bottom UMIs were identified and clustered:
-```
-umi3    8    1,2,3,4,5,6,11,12
-umi4    7    7,8,9,10,13,14,15,21
-umi7    5    16,17,18,19,20
-```
-
-```
-umi1+umi3    6    1,2,3,4,5,6
-umi5+umi7    5    16,17,18,19,20
-umi1+umi4    4    7,8,9,10
-umi2+umi4    3    13,14,15
-umi2+umi3    2    11,12
-umi6+umi4    1    21
-```
+* `data_analysis/read_error_summary.csv`: Describes which input reads were accepted vs which were discarded and why.
+  * `Read ID`: Read ID as provided in the input `fastq` file. In this way one can look up specific reads if they have further questions.
+  * `Adapter not found`: Binary indicating if all the required adapters were found. `0` means all adapters were found, `1` means at least one required adapter was not found.
 
 
 
