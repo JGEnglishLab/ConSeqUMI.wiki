@@ -43,8 +43,11 @@ Here you enter the path to the directory of `fastq` files that are outputs from 
 ## Output Directory Path
 ### Explanation of Output
 ConSeqUMI creates a new directory with a unique date and time in the directory name where all output files are written to. 
-
-#### General Chimera event description
+### Output Requirements
+* Must not be a file.
+* If the directory name already exists, a new directory will be created inside it.
+* The directory must have an existing parent directory.
+### General Chimera event description
 Chimeric events are identified when a second UMI pairing uses the same top UMI or same bottom UMI as a more-commonly-identified UMI pairing. For example, let's say the following top UMIs were identified and clustered (each column being the UMI, the number of reads, and the specific read identifiers, respectively).
 
 ```
@@ -73,7 +76,7 @@ umi6+umi4    1    21 (chimera)
 
 In the above matchings, you see that some UMIs appear in multiple pairs. For example, `umi1` is paired with `umi3`, but it is later also paired with `umi4`. In this case, the `umi1+umi4` pairing is considered a chimeric event, as the `umi1+umi3` pairing is more common. The `umi1+umi4` pairing therefore does NOT have a representative file in the `bin` output directory.
 
-#### Output Directory Content
+### Output Directory Content Description
 The contents of the directory are as follows:
 
 * Head directory (ends in `ConSeqUMI-umi-YYYYMMDD-HHMMSS`)
@@ -105,5 +108,23 @@ Contents are described as following:
   * `readIndices`: The indices of the reads that produced the UMIs in the cluster, separated by commas.
 * `data_analysis/starcode_output_for_top_umis.csv`: Identical to `data_analysis/starcode_output_for_bottom_umis.csv` output, but for top UMIs.
 
+## Output Directory Title
+This is only an option for using the GUI. Effectively, this adds to the end of `Output Directory File` option. For example, if you want the created output directory to include a title like "barcode01," you would write "barcode01" in this field.
 
+## Adapter File Path
+### Explanation of Adapters
+This file contains the four adapters (top/bottom, front/back) required as described in the read description.
+
+### Adapter File Requirements
+* Must be an existing file.
+* The file must end in `.txt`.
+* The file must contain only 4 lines.
+* Each line in the file can only consist of A, T, C, or G characters.
+
+### Adapter File Description
+Referencing the read description at the top of this page, the adapter file needs to have four lines, one for each of the following adapters IN ORDER:
+* top front adapter, or -f
+* top back adapter, or -F
+* bottom front adapter, or -r
+* bottom back adapter, or -R
 
