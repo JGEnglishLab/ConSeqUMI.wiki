@@ -3,7 +3,7 @@ This is the second step for processing the data produced by the [English lab pro
 # Consensus Generation
 
 ## Introduction
-
+This workflow takes `fastq` files where each file contains nanopore sequencing reads that represent multiple sequencing events of the same sequence, generates a consensus sequence from each and writes them to a single file.
 
 ## Command Line Help Text
 For running this from the command line, the following text is provided.
