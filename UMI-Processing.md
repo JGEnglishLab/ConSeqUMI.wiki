@@ -2,6 +2,7 @@ This is the first step for processing the data produced by the [English lab prot
 
 # UMI Processing
 
+## Introduction
 UMI stands for "Unique Molecular Identifier." They are nucleotide sequences, often randomized but of the same length. Our program uses UMIs to tag copies of a specific target sequence, allowing us to form a consensus sequence of multiple target sequences simultaneously. In data produced by the [English lab protocol name], reads are expected to appear in the following format (reverse complement can also be found):
 
 `[nucleotides specific to PCR and other wetlab processes][top front adapter][top UMI][top back adapter][target sequence][bottom back adapter, reverse complement][bottom UMI, reverse complement][bottom front adapter, reverse complement][nucleotides specific to PCR and other wetlab processes, reverse complement]`
@@ -29,8 +30,35 @@ In this breakdown, the adapters are known ahead of time, whereas the top and bot
 3. Chimeric events are identified and discarded. Chimera events are summarized in `data_analysis/chimera_summary_of_starcode_matches.csv`, an explanation for which is provided for in the output description below.
 4. Target sequences associated with non-chimeric top UMI/bottom UMI pairs are binned together. Each binned collection of target sequences is provided in the `bins` directory of the output as a distinct `fastq` file, reverse ordered by the number of reads in each bin. This `bins` directory serves as the input for the Consensus Generation step.
 
+## Command Line Help Text
 
-# Files and Settings
+For running this from the command line, the following text is provided.
+```
+usage: conseq umi [-h] -i INPUT -o OUTPUT -a ADAPTERS [-u UMILENGTH]
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Path to folder that only contains input Nanopore read
+                        fastq files.
+  -o OUTPUT, --output OUTPUT
+                        Path for folder output. Folder should not currently
+                        exist.
+  -a ADAPTERS, --adapters ADAPTERS
+                        A text file with f, F, r, R adapters listed in order.
+  -u UMILENGTH, --umiLength UMILENGTH
+                        The expected length of any UMI found, minimum 10.
+                        Providing this option loosens front adapter
+                        requirements and generally results in increased
+                        quantity of UMIs and target sequences found.
+```
+
+## GUI
+Here is what the GUI looks like, with descriptions provided below.
+
+![Screenshot 2023-03-13 at 4 26 38 PM](https://user-images.githubusercontent.com/11773171/224846558-1d43b671-561d-4899-8cf3-1af0265735c8.png)
+
+# Files and Settings - GUI
 ## Input Directory Path
 ### Explanation of Input
 Here you enter the path to the directory of `fastq` files that are outputs from nanopore sequencing and basecalling. 
