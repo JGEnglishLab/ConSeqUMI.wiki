@@ -128,3 +128,12 @@ Referencing the read description at the top of this page, the adapter file needs
 * bottom front adapter, or -r
 * bottom back adapter, or -R
 
+## UMI Length
+###Explanation of UMI Length Setting
+This indicates the expected length of UMIs to be extracted from reads. Providing this is optional. When not provided, UMIs are identified solely through identifying the surrounding adapters. When provided, the external "front" adapter at the top and bottom is considered optional. If the "front" adapter is not found, the UMI will be considered the UMI-length-long sequence prior to an identified "back" adapter.
+
+This option was included because there were instances in testing where reads were not fully sequenced, and an external adapter was not included. Because the UMI can technically still be identified without that external adapter, this option was included. 
+
+### UMI Length Requirements
+* Must be an integer.
+* Must be greater than 10. Below 10 it is expected that the random chance of repeat UMI sequence generation is too high.
