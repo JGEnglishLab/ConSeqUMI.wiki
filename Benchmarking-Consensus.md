@@ -52,3 +52,18 @@ Here is what the GUI looks like, with descriptions provided below.
 ![Screenshot 2023-03-13 at 4 45 37 PM](https://user-images.githubusercontent.com/11773171/224849275-7df82294-084b-450c-b1ca-e4adf4a3b17d.png)
 
 # Files and Settings - GUI
+## Input Directory Path
+### Explanation of Input
+Here you enter the path to a specific `fastq` file that contains reads that all contribute to an expected consensus sequence. For those running the ConSeqUMI pipeline, this is generally one of the files in the UMI Processing output `bins` directory. It is generally recommended that you use the lowest-numbered bin file, as the lower-numbered bins (at the top of a file window if looking at it on your desktop) have more reads in them than higher-numbered bins.
+### Input Requirements
+* Must be a file, not a directory.
+* File must exist.
+* File must be a `.fastq` or `.fq` file.
+
+## Output Directory Path
+### Explanation of Output
+ConSeqUMI creates a new directory with a unique date and time in the directory name where all output files are written to. 
+### Output Requirements
+* Must not be a file.
+* If the directory name already exists, a new directory will be created inside it.
+* The directory must have an existing parent directory.
