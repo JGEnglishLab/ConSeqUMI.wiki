@@ -96,6 +96,14 @@ Contents are described as following:
 * `data_analysis/read_error_summary.csv`: Describes which input reads were accepted vs which were discarded and why.
   * `Read ID`: Read ID as provided in the input `fastq` file. In this way one can look up specific reads if they have further questions.
   * `Adapter not found`: Binary indicating if all the required adapters were found. `0` means all adapters were found, `1` means at least one required adapter was not found.
+  * `Top UMI not found`: Binary indicating if, after all adapters were found, the top UMI was not found. At present, "not found" means the UMI was less than 8 nucleotides long.
+  * `Bottom UMI not found`: Binary indicating if, after all adapters were found, the bottom UMI was not found. At present, "not found" means the UMI was less than 8 nucleotides long.
+  * `Target sequence not found`: Binary indicating if, after all adapters were found, the target sequence was not found. At present, "not found" means the target sequence was completely empty.
+* `data_analysis/starcode_output_for_bottom_umis.csv`: Describes the bottom UMI clustering output from starcode. 
+  * `umi`: The UMI cluster representative.
+  * `count`: The number of UMIs that belong to the cluster.
+  * `readIndices`: The indices of the reads that produced the UMIs in the cluster, separated by commas.
+* `data_analysis/starcode_output_for_top_umis.csv`: Identical to `data_analysis/starcode_output_for_bottom_umis.csv` output, but for top UMIs.
 
 
 
