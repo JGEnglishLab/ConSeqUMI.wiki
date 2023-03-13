@@ -1,0 +1,54 @@
+This is an optional step for processing the data produced by the [English lab protocol name] after the UMI Processing step.
+
+# Benchmarking Consensus
+## Introduction
+
+The overall intent of ConSeqUMI is to generate consensus sequences of nanopore sequencing reads. When generating these consensus sequences, however, there are a number of factors that can impact the quality of those consensus sequences that cannot be determined in advance. For example, it is generally understood that an accurate consensus generation is dependent on the number of nanopore sequencing reads that were used to generate it. But determining the minimum number of reads can vary depending on the consensus generation method, the quality of the basecalling software, the efficiency of the nanopore sequencing method, and ultimately the standards of the scientist. This step is purely for determining the accuracy of consensus generation methods by subsampling reads from a bin at set quantities (1 read, 10 reads, 20 reads etc.) and determining how closely the generated consensus conforms to the expected consensus.
+
+## Command Line Help Text
+```
+usage: conseq benchmark [-h] -i INPUT -o OUTPUT [-r REFERENCE]
+                        [-c CONSENSUSALGORITHM] [-int INTERVALS]
+                        [-iter ITERATIONS]
+
+options:
+  -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Path to a fastq file. Note that the fastq file should
+                        contain sequences that contribute to a single
+                        consensus. If directing at the 'umi' command output,
+                        this will be in the 'bins' directory in the 'umi'
+                        command output.
+  -o OUTPUT, --output OUTPUT
+                        Path for folder output. Folder should not currently
+                        exist.
+  -r REFERENCE, --reference REFERENCE
+                        Path to a reference fasta file. The reads in the input
+                        file should create a consensus that matches the
+                        reference. If no file is provided, the reference
+                        consensus sequence will be generated using all of the
+                        input reads before benchmarking.
+  -c CONSENSUSALGORITHM, --consensusAlgorithm CONSENSUSALGORITHM
+                        An option between two consensus sequence algorithms.
+                        Default is a customized algorithm that relies on
+                        pairwise alignment, which can be slow for larger
+                        sequences. Options: pairwise (default), lamassemble
+  -int INTERVALS, --intervals INTERVALS
+                        Intervals at which benchmarking standards are set.
+                        Default is 10. For example, at default, the program
+                        will select 10 random target sequences to generate a
+                        consensus sequence, then 20 etc.
+  -iter ITERATIONS, --iterations ITERATIONS
+                        Number of iterations that occur at each interval.
+                        Default is 100. For example, at default, the program
+                        will generate a consensus sequence 100 times from
+                        randomly selecting 10 sequences, then 100 times for 20
+                        sequences etc.
+```
+
+## GUI
+Here is what the GUI looks like, with descriptions provided below.
+
+![Screenshot 2023-03-13 at 4 45 37 PM](https://user-images.githubusercontent.com/11773171/224849275-7df82294-084b-450c-b1ca-e4adf4a3b17d.png)
+
+# Files and Settings - GUI
