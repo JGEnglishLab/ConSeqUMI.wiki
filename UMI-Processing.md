@@ -9,41 +9,83 @@ UMI stands for "Unique Molecular Identifier." They are nucleotide sequences, oft
 Or, broken down to see the overall structure:
 
 * [nucleotides specific to PCR and other wetlab processes]
-* * [top front adapter]
-* * * [top UMI]
-* * [top back adapter]
+  * [top front adapter]
+    * [top UMI]
+  * [top back adapter]
 * [target sequence]
-* * [bottom back adapter, reverse complement]
-* * * [bottom UMI, reverse complement]
-* * [bottom front adapter, reverse complement]
+  * [bottom back adapter, reverse complement]
+    * [bottom UMI, reverse complement]
+  * [bottom front adapter, reverse complement]
 * [nucleotides specific to PCR and other wetlab processes, reverse complement]
 
 In this breakdown, the adapters are known ahead of time, whereas the top and bottom UMIs are generally randomized. This UMI Processing step performs the following steps:
 
 1. Extract the top UMI, bottom UMI, and target sequence of each read by identifying the previously-known adapters in the read.
-   1. Reads where the adapters are not found or where the identified UMIs/target sequence are too short are rejected. The `data_analysis/read_error_summary.csv` described in the output provides an overview of what reads were rejected and why.
+   1. Reads where the adapters are not found or where the identified UMIs/target sequence are too short are rejected. The `data_analysis/read_error_summary.csv` described in the output description below provides an overview of what reads were rejected and why.
    2. Under default conditions all adapters are required to keep the read. However, by adjusting the UMI length option described below, you can loosen this requirement so that the external "front" adapters (top front adapter, bottom front adapter) become optional.
-1. 
+2. Cluster UMIs (top and bottom separately), accounting for possible sequencing error.
+   1. This is accomplished using [starcode](https://github.com/gui11aume/starcode). Starcode efficiently clusters short sequences by similarity.
+   2. Starcode output can be seen in the `data_analysis/starcode_output_for_top_umis.csv` and `data_analysis/starcode_output_for_bottom_umis.csv` files described in the output description below.
+3. Chimeric events are identified and discarded. Chimera events are summarized in `data_analysis/chimera_summary_of_starcode_matches.csv`, an explanation for which is provided for in the output description below.
+4. Target sequences associated with non-chimeric top UMI/bottom UMI pairs are binned together. Each binned collection of target sequences is provided in the `bins` directory of the output as a distinct `fastq` file, reverse ordered by the number of reads in each bin. This `bins` directory serves as the input for the Consensus Generation step.
 
 
-# Inputs
+# Files and Settings
 ## Input Directory Path
-
 ### Explanation of Input
-Here you enter the path to the directory of `fastq` files that are outputs from nanopore sequencing and basecalling. In general summary, reads are expected to appear in the following format:
-
-
-
+Here you enter the path to the directory of `fastq` files that are outputs from nanopore sequencing and basecalling. 
 ### Input Requirements
-
+* Must be a directory, not a file.
 * Directory must exist.
+* Directory must not be empty.
 * Directory must only contain unzipped `fastq` files. Specific files that violate this standard will be pointed out by the program.
 
 ## Output Directory Path
 ### Explanation of Output
+ConSeqUMI creates a new directory with a unique date and time in the directory name where all output files are written to. The contents of the directory are as follows:
 
 * Head directory (ends in `ConSeqUMI-umi-YYYYMMDD-HHMMSS`)
-* * bins
-* * * contains `fastq` files of extracted target sequences. Each file 
+  * bins
+  * data_analysis
+    * chimera_summary_of_starcode_matches.csv
+    * read_error_summary.csv
+    * starcode_output_for_bottom_umis.csv
+    * starcode_output_for_top_umis.csv
+
+Contents are described as following:
+
+* `bins`: contains `fastq` files of extracted target sequences. In effect, these are the nanopore sequences where all superfluous sequences (adapters, UMIs, amplifier sequences etc.) have been removed. Each `fastq` file contains sequences that were binned by a specific UMI pairing.
+* `data_analysis/chimera_summary_of_starcode_matches.csv`: Describes the UMI pairings, including chimeric events that were identified and discarded. This file has the following columns:
+  * `top UMI`: The nucleotide sequence that summarizes a top UMI cluster, as determined by starcode.
+  * `bottom UMI`: The nucleotide sequence that summarizes a bottom UMI cluster, as determined by starcode.
+  * `Number of Reads`: The number of reads that had this top UMI/bottom UMI pairing.
+  * `Read Identifiers`: The indices of the reads that had this top UMI/bottom UMI pairing, separated by "/" characters.
+  * `Is A Chimera`: Indicates if the UMI pairing was determined to be a chimeric event. `0` indicates the pairing is NOT a chimeric event, `1` indicates that it is.
+
+Chimeric events are identified when a second UMI pairing uses the same top UMI or same bottom UMI as a more-commonly-identified UMI pairing. For example, let's say the following top UMIs were identified and clustered (each column being the UMI, the number of reads, and the specific read identifiers, respectively):
+
+```
+umi1    10    1,2,3,4,5,6,7,8,9,10
+umi2    5    11,12,13,14,15
+umi5    5    16,17,18,19,20
+umi6    1    21
+```
+
+Similarly, the following bottom UMIs were identified and clustered:
+```
+umi3    8    1,2,3,4,5,6,11,12
+umi4    7    7,8,9,10,13,14,15,21
+umi7    5    16,17,18,19,20
+```
+
+```
+umi1+umi3    6    1,2,3,4,5,6
+umi5+umi7    5    16,17,18,19,20
+umi1+umi4    4    7,8,9,10
+umi2+umi4    3    13,14,15
+umi2+umi3    2    11,12
+umi6+umi4    1    21
+```
+
 
 
