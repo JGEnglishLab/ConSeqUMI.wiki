@@ -67,3 +67,23 @@ ConSeqUMI creates a new directory with a unique date and time in the directory n
 * Must not be a file.
 * If the directory name already exists, a new directory will be created inside it.
 * The directory must have an existing parent directory.
+
+### Output Directory Content Description
+The contents of the directory are as follows:
+
+* Head directory (ends in `ConSeqUMI-benchmark-YYYYMMDD-HHMMSS`)
+  * benchmark-[consensus algorithm method]-YYYYMMDD-HHMMSS
+  * input.fastq
+  * reference.fasta
+
+Contents are described as following:
+
+* `benchmark-[tag]`: 
+  * `interval`: The interval number is the number of sequences that were used to generate the consensus sequence. As a baseline, all benchmark files include an interval of `1`. These benchmark lines refer to comparing a single read sequence to the expected consensus sequence, providing a baseline distance between reads and consensus.
+  * `iteration`: The repeat number of a specific interval number.
+  * `referenceSequence`: A copy of the reference sequence used to evaluate the generated consensus sequence.
+  * `benchmarkSequence`: The generated consensus sequence for a single iteration of a given interval.
+  * `levenshteinDistance`: The levenshtein distance between the reference sequence and the benchmark sequence.
+  * `originalNumberOfSequences`: The number of reads that were in the original Input File Path file.
+* `input.fastq`: A copy of the file provided as the Input File Path option.
+* `reference.fasta`: A copy of the sequence used as reference to evaluate the accuracy of each generated consensus sequence.
