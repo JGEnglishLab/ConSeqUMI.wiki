@@ -6,38 +6,38 @@
 It is recommended you create an [anaconda](https://docs.anaconda.com/anaconda/install/) environment with python for installing all the necessary packages. Presuming you have `anaconda` installed, you can create a python environment with the following commands from the command line:
 
 ```
-conda create -n conseq
+conda create -y -n conseq
 conda activate conseq
 ```
 
-#### Medaka
-
-You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. I am including the download of `mamba`, a faster way to download `conda` packages. From the command line enter:
+If you are planning on using Medaka, you will need to run the following commands.
 
 ```
-conda install python=3.7
-```
-
-To use `mamba`:
-```
+conda install python=3.6
 conda install mamba
-mamba install -c conda-forge -c bioconda medaka
 ```
 
-otherwise:
-```
-conda install -c conda-forge -c bioconda medaka
-```
-
-To adjust the default medaka settings used by this program, edit the `medakaCommandLine` variable in the `consensus_generators/config.py` file.
-
-#### If Medaka does not work on your computer
-
-You will need to install python separately using the following command.
+Bear in mind that medaka tends to have problems. If you are running into those problems, just download python.
 
 ```
 conda install python
 ```
+
+#### Medaka
+
+You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. I am including the download of `mamba`, a faster way to download `conda` packages.
+
+```
+mamba install -c bioconda medaka
+```
+
+Or, if mamba is giving you grief, you can do the following instead. This will take longer, though.
+
+```
+conda install -c bioconda medaka
+```
+
+To adjust the default medaka settings used by this program, edit the `medakaCommandLine` variable in the `consensus_generators/config.py` file.
 
 #### Lamassemble
 
