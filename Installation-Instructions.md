@@ -3,18 +3,14 @@
 ## Basic Installation
 
 ### Conda Environment by Consensus Algorithm
-
-#### Pairwise Method
-
 It is recommended you create an [anaconda](https://docs.anaconda.com/anaconda/install/) environment with python for installing all the necessary packages. Presuming you have `anaconda` installed, you can create a python environment with the following commands from the command line:
 
 ```
 conda create -n conseq
 conda activate conseq
-conda install python
 ```
 
-#### Medaka and Pairwise
+#### Medaka
 
 You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. From the command line enter:
 
@@ -28,6 +24,14 @@ Enter this conda environment by running:
 Complete 'Pairwise Instructions,' as this method will use the same dependencies.
 
 To adjust the default medaka settings used by this program, edit the `medakaCommandLine` variable in the `consensus_generators/config.py` file.
+
+#### If Medaka does not work on your computer
+
+You will need to install python separately using the following command.
+
+```
+conda install python
+```
 
 #### Lamassemble
 
