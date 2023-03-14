@@ -5,7 +5,10 @@ ConSeqUMI was designed to enhance nanopore sequencing accuracy for instances whe
 This wiki will outline the wet lab protocol, how to use ConSeqUMI and how to interpret the results of ConSeqUMI.
 
 [Installation Instructions](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Installation-Instructions)
+
 [UMI Processing](https://github.com/JGEnglishLab/ConSeqUMI/wiki/UMI-Processing)
+
 [Benchmark Consensus](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Benchmarking-Consensus)
+
 [Consensus Generation](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Consensus-Generation)
 
