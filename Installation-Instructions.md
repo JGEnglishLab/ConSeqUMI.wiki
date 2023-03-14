@@ -48,8 +48,8 @@ To adjust the default medaka settings used by this program, edit the `medakaComm
 Clone this repository and download the dependencies with the following commands.
 
 ```
-git clone https://github.com/JGEnglishLab/ConseqUMI.git
-cd ConseqUMI
+git clone https://github.com/JGEnglishLab/ConSeqUMI.git
+cd ConSeqUMI
 pip install .
 ```
 
