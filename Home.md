@@ -6,6 +6,8 @@ This wiki will outline the wet lab protocol, how to use ConSeqUMI and how to int
 
 [Installation Instructions](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Installation-Instructions)
 
+ConSeqUMI Workflow Instructions:
+
 [UMI Processing](https://github.com/JGEnglishLab/ConSeqUMI/wiki/UMI-Processing)
 
 [Benchmark Consensus](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Benchmarking-Consensus)
