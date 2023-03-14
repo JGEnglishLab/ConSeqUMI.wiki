@@ -15,7 +15,7 @@ conda activate conseq
 You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. I am including the download of `mamba`, a faster way to download `conda` packages. From the command line enter:
 
 ```
-conda install python=3.6
+conda install python=3.7
 ```
 
 To use `mamba`:
