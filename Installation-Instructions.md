@@ -12,16 +12,22 @@ conda activate conseq
 
 #### Medaka
 
-You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. From the command line enter:
+You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. I am including the download of `mamba`, a faster way to download `conda` packages. From the command line enter:
 
-`conda create -n medaka -c conda-forge -c bioconda medaka`
-(NOTE: This process is significantly faster if you use `mamba` rather than `conda`)
+```
+conda install python=3.6
+```
 
-Enter this conda environment by running:
+To use `mamba`:
+```
+conda install mamba
+mamba install -c conda-forge -c bioconda medaka
+```
 
-`conda activate medaka`
-
-Complete 'Pairwise Instructions,' as this method will use the same dependencies.
+otherwise:
+```
+conda install -c conda-forge -c bioconda medaka
+```
 
 To adjust the default medaka settings used by this program, edit the `medakaCommandLine` variable in the `consensus_generators/config.py` file.
 
