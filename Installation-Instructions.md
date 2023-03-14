@@ -28,13 +28,13 @@ conda install python
 You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. I am including the download of `mamba`, a faster way to download `conda` packages.
 
 ```
-mamba install -c bioconda medaka
+mamba install -c conda-forge -c bioconda medaka
 ```
 
 Or, if mamba is giving you grief, you can do the following instead. This will take longer, though.
 
 ```
-conda install -c bioconda medaka
+conda install -c conda-forge -c bioconda medaka
 ```
 
 To adjust the default medaka settings used by this program, edit the `medakaCommandLine` variable in the `consensus_generators/config.py` file.
