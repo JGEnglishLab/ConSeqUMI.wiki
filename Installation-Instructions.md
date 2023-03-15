@@ -87,7 +87,7 @@ Lastly, in accordance with the website instructions, a last-train file needs to 
 https://gitlab.com/mcfrith/lamassemble/-/blob/master/train/promethion.mat
 ```
 
-It is recommended you place this file in the `ConSeqUMI/dependencies_download` folder. You will then need to edit the `lamassembleCommandLine` variable in the `ConSeqUMI/src/ConSeqUMI/consensus_generators/config.py` file to point to this file. If you are in the parent directory that contains ConSeqUMI, run:
+It is recommended you place this file in the `ConSeqUMI/dependencies_download` folder. You will then need to edit the `lamassembleCommandLine` variable in the `ConSeqUMI/src/ConSeqUMI/consensus_generators/config.py` file to point to this file (there is a placeholder called `[PATH TO LAST-TRAIN FILE]` it will need to replace). If you are in the parent directory that contains ConSeqUMI, run:
 
 ```
 pwd
