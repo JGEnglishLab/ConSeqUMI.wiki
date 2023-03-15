@@ -101,4 +101,26 @@ then attach the output to `/ConSeqUMI/dependencies_download/promethion.mat`. On 
 
 ## Running ConseqUMI
 
-Run `conseq` to start a user-friendly GUI. For command line instructions, run `conseq -h`.
+Every time you open a new terminal, you will need to re-activate the conda environment created above. This is done by running:
+
+```
+conda activate conseq
+```
+
+While in this environment, you can run the following to start the user-friendly GUI.
+
+```
+conseq
+```
+
+And to see command line help, type:
+
+```
+conseq -h
+```
+
+When you are finished, you can deactivate the environment with the following command. Note that closing the terminal will automatically close the environment.
+
+```
+conda deactivate
+```
