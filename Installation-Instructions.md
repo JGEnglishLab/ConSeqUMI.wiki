@@ -1,4 +1,4 @@
-# ConseqUMI
+# Installation Instructions - Mac
 
 ## Basic Installation
 
@@ -13,11 +13,10 @@ conda activate conseq
 If you are planning on using Medaka, you will need to run the following commands.
 
 ```
-conda install python=3.6
-conda install mamba
+conda install python=3.8
 ```
 
-Bear in mind that medaka tends to have problems. If you are running into those problems, just download python.
+Bear in mind that medaka tends to have problems. If you are running into those problems, don't worry about setting a specific version of python. Just run:
 
 ```
 conda install python
@@ -25,10 +24,10 @@ conda install python
 
 #### Medaka
 
-You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. Instructions for downloading `medaka` can be found in their repository, but for simplicity they are listed here as well. I am including the download of `mamba`, a faster way to download `conda` packages.
+You will need to download [medaka](https://github.com/nanoporetech/medaka) separately. 
 
 ```
-mamba install -c conda-forge -c bioconda medaka
+conda install -c conda-forge -c bioconda medaka
 ```
 
 Or, if mamba is giving you grief, you can do the following instead. This will take longer, though.
