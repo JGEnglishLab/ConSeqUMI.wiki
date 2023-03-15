@@ -98,6 +98,21 @@ then attach the output to `/ConSeqUMI/dependencies_download/promethion.mat`. On 
 ```
 /Users/calebcranney/Documents/Projects/JGEnglishLab/ConSeqUMI/dependencies_download/promethion.mat
 ```
+### Medaka (optional)
+
+You will need to download [medaka](https://github.com/nanoporetech/medaka) independently. 
+
+#### Mac Installation Instructions
+It is recommended you go to their website for instructions on how to install it. However, because this package can be difficult to download especially for Mac users, I will include step-by-step instructions that worked for an M1 Mac computer.
+
+```
+git clone https://github.com/nanoporetech/medaka.git --branch v1.5.0
+cd medaka
+make install
+. ./venv/bin/activate
+```
+
+This will start a python-based environment called "medaka" that will work along with the "conseq" conda environment created earlier.
 
 ## Running ConseqUMI
 
