@@ -122,6 +122,13 @@ Every time you open a new terminal, you will need to re-activate the conda envir
 conda activate conseq
 ```
 
+Furthermore, if you are using medaka, you will need to start the python environment created above as well.
+
+```
+cd [PATH TO MEDAKA DOWNLOAD]/medaka
+. ./venv/bin/activate
+```
+
 While in this environment, you can run the following to start the user-friendly GUI.
 
 ```
