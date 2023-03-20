@@ -94,7 +94,7 @@ Lastly, in accordance with the website instructions, a last-train file needs to 
 1. Download [promethion.mat](https://gitlab.com/mcfrith/lamassemble/-/blob/master/train/promethion.mat) from the lamassemble website.
 2. Move promethion.mat to the `ConSeqUMI/dependencies_download` folder. This will be in the `ConSeqUMI` directory made in step 2.2.
 3. Figure out the complete path to the promethion.mat file. If you enter the `ConSeqUMI/dependencies_download` file and enter `pwd` it will give you the path to that directory. For example, the path to the file on the author's computer is `/Users/calebcranney/Documents/Projects/JGEnglishLab/ConSeqUMI/dependencies_download/promethion.mat`.
-4. Open `ConSeqUMI/src/ConSeqUMI/consensus/config.py` in a text file and replace `[PATH TO LAST-TRAIN FILE]` with the complete path to the promethion.mat file. Don't forget to save your changes!
+4. Open `ConSeqUMI/src/ConSeqUMI/consensus/config.py` in a text editor and replace `[PATH TO LAST-TRAIN FILE]` with the complete path to the promethion.mat file. Don't forget to save your changes!
 
 ### 2.5. Medaka (optional)
 
