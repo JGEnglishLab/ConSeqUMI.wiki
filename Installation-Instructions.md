@@ -1,5 +1,7 @@
 # Installation Instructions - Mac
 
+In general, it is recommended you follow these instructions in a directory specific to your project (something like a directory called `~/Desktop/conseq/`, for example).
+
 ## Basic Installation
 
 ### Conda Environment
