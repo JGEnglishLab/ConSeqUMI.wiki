@@ -6,6 +6,7 @@ In general, it is recommended you follow these instructions in a directory speci
 
 ```
 mkdir ~/Desktop/conseq
+cd ~/Desktop/conseq
 ```
 
 ## 2. Basic Installation
@@ -32,6 +33,8 @@ conda install python
 
 ### 2.2. ConSeqUMI Dependencies (pairwise consensus method automatically included)
 
+It is recommended you complete these steps starting in the `~/Desktop/conseq` directory indicated at the top of the page.
+
 Clone this repository and download the dependencies with the following commands.
 
 ```
@@ -42,6 +45,8 @@ cd ..
 ```
 
 ### 2.3. Starcode Installation
+
+It is recommended you complete these steps starting in the `~/Desktop/conseq` directory indicated at the top of the page.
 
 You will need to download [starcode](https://github.com/gui11aume/starcode) using the code below.
 
@@ -69,12 +74,6 @@ Copy and paste this specific line into the below code:
 mv starcode [PASTE HERE]
 ```
 
-Now if you can run `starcode` from the command line, which is necessary for `conseq` to run properly. You should move out of the `starcode` directory you are currently in by running the following:
-
-```
-cd ..
-```
-
 ### 2.4. Lamassemble (optional)
 
 You will need to download [lamassemble](https://gitlab.com/mcfrith/lamassemble/) separately. Instructions for downloading `lamassemble` can be found in their repository, but for simplicity they are listed here as well. From the command line enter:
@@ -98,12 +97,23 @@ Lastly, in accordance with the website instructions, a last-train file needs to 
 
 ### 2.5. Medaka (optional)
 
-You will need to download [medaka](https://github.com/nanoporetech/medaka) independently. 
+You will need to download [medaka](https://github.com/nanoporetech/medaka) independently. Below are some instructions that have worked for this program before.
 
-#### 2.5.1. Mac Installation Instructions
+#### 2.5.1. Ubuntu Installation Instructions
+Enter the following:
+
+```
+pip install medaka
+```
+
+#### 2.5.2. Mac Installation Instructions
+
+It is recommended you complete these steps starting in the `~/Desktop/conseq` directory indicated at the top of the page.
+
 It is recommended you go to their website for instructions on how to install it. However, because this package can be difficult to download especially for Mac users, I will include step-by-step instructions that worked for an M1 Mac computer.
 
 ```
+conda install -c anaconda git-lfs
 git clone https://github.com/nanoporetech/medaka.git --branch v1.5.0
 cd medaka
 make install
