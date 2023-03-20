@@ -16,7 +16,7 @@ If you are planning on using Medaka, you will need to run the following commands
 conda install python=3.8
 ```
 
-Bear in mind that medaka tends to have problems. If you are running into those problems, don't worry about setting a specific version of python. Just run:
+Bear in mind that medaka tends to have problems. If you are running into those problems or otherwise are not planning on running medaka, don't worry about setting a specific version of python. Just run:
 
 ```
 conda install python
