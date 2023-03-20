@@ -1,6 +1,12 @@
 # Installation Instructions - Mac
 
-In general, it is recommended you follow these instructions in a directory specific to your project (something like a directory called `~/Desktop/conseq/`, for example).
+## Directory Setup
+
+In general, it is recommended you follow these instructions in a directory specific to your project (something like a directory called `~/Desktop/conseq/`, for example). You could do this by typing something like the following at the command line:
+
+```
+mkdir ~/Desktop/conseq
+```
 
 ## Basic Installation
 
@@ -54,7 +60,7 @@ $PATH
 You will see several paths separated by `:` characters appear, each one generally ending in `bin`. You should see one like the following if you have been following this tutorial from the beginning:
 
 ```
-<other parent directories>/envs/conseq2/bin
+<other parent directories>/envs/conseq/bin
 ```
 
 Copy and paste this specific line into the below code:
@@ -89,7 +95,7 @@ Lastly, in accordance with the website instructions, a last-train file needs to 
 https://gitlab.com/mcfrith/lamassemble/-/blob/master/train/promethion.mat
 ```
 
-It is recommended you place this file in the `ConSeqUMI/dependencies_download` folder. You will then need to edit the `lamassembleCommandLine` variable in the `ConSeqUMI/src/ConSeqUMI/consensus_generators/config.py` file to point to this file (there is a placeholder called `[PATH TO LAST-TRAIN FILE]` it will need to replace). If you are in the parent directory that contains ConSeqUMI, run:
+It is recommended you place this file in the `ConSeqUMI/dependencies_download` folder. You will then need to edit the `lamassembleCommandLine` variable in the `ConSeqUMI/src/ConSeqUMI/consensus/config.py` file to point to this file (there is a placeholder called `[PATH TO LAST-TRAIN FILE]` it will need to replace). If you are in the parent directory that contains ConSeqUMI, run:
 
 ```
 pwd
