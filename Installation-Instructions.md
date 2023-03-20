@@ -1,6 +1,6 @@
 # Installation Instructions - Mac
 
-## Directory Setup
+## 1. Directory Setup
 
 In general, it is recommended you follow these instructions in a directory specific to your project (something like a directory called `~/Desktop/conseq/`, for example). You could do this by typing something like the following at the command line:
 
@@ -8,9 +8,9 @@ In general, it is recommended you follow these instructions in a directory speci
 mkdir ~/Desktop/conseq
 ```
 
-## Basic Installation
+## 2. Basic Installation
 
-### Conda Environment
+### 2.1. Conda Environment
 It is recommended you create an [anaconda](https://docs.anaconda.com/anaconda/install/) environment with python for installing all the necessary packages. Presuming you have `anaconda` installed, you can create a python environment with the following commands from the command line:
 
 ```
@@ -30,7 +30,7 @@ Bear in mind that medaka tends to have problems. If you are running into those p
 conda install python
 ```
 
-### ConSeqUMI Dependencies (pairwise consensus method automatically included)
+### 2.2. ConSeqUMI Dependencies (pairwise consensus method automatically included)
 
 Clone this repository and download the dependencies with the following commands.
 
@@ -41,7 +41,7 @@ pip install -e .
 cd ..
 ```
 
-### Starcode Installation
+### 2.3. Starcode Installation
 
 You will need to download [starcode](https://github.com/gui11aume/starcode) using the code below.
 
@@ -75,7 +75,7 @@ Now if you can run `starcode` from the command line, which is necessary for `con
 cd ..
 ```
 
-### Lamassemble (optional)
+### 2.4. Lamassemble (optional)
 
 You will need to download [lamassemble](https://gitlab.com/mcfrith/lamassemble/) separately. Instructions for downloading `lamassemble` can be found in their repository, but for simplicity they are listed here as well. From the command line enter:
 
@@ -106,11 +106,11 @@ then attach the output to `/ConSeqUMI/dependencies_download/promethion.mat`. On 
 ```
 /Users/calebcranney/Documents/Projects/JGEnglishLab/ConSeqUMI/dependencies_download/promethion.mat
 ```
-### Medaka (optional)
+### 2.5. Medaka (optional)
 
 You will need to download [medaka](https://github.com/nanoporetech/medaka) independently. 
 
-#### Mac Installation Instructions
+#### 2.5.1. Mac Installation Instructions
 It is recommended you go to their website for instructions on how to install it. However, because this package can be difficult to download especially for Mac users, I will include step-by-step instructions that worked for an M1 Mac computer.
 
 ```
@@ -122,7 +122,7 @@ make install
 
 This will start a python-based environment called "medaka" that will work along with the "conseq" conda environment created earlier.
 
-## Running ConseqUMI
+## 3. Running ConseqUMI
 
 Every time you open a new terminal, you will need to re-activate the conda environment created above. This is done by running:
 
