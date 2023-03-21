@@ -1,4 +1,4 @@
-# Installation Instructions - Mac
+# Installation Instructions
 
 ## 1. Directory Setup
 
