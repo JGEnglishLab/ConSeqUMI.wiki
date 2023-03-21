@@ -149,7 +149,15 @@ And to see command line help, type:
 conseq -h
 ```
 
-When you are finished, you can deactivate the environment with the following command. Note that closing the terminal will automatically close the environment.
+When you are finished, you can deactivate the environment(s) with the following commands. Note that closing the terminal will automatically close the environment(s).
+
+If you are in the medaka environment, enter the following:
+
+```
+deactivate
+```
+
+Regardless, you should then enter the following:
 
 ```
 conda deactivate
