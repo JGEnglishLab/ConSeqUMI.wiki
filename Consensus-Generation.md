@@ -35,7 +35,7 @@ options:
 ## GUI
 Here is what the GUI looks like, with descriptions provided below.
 
-![Screenshot 2023-03-13 at 4 45 49 PM](https://user-images.githubusercontent.com/11773171/224856407-e32600bd-0c2d-441f-9c0b-e081767c9e70.png)
+<img width="488" alt="Screenshot 2023-03-21 at 9 40 12 AM" src="https://user-images.githubusercontent.com/11773171/226660217-e45b7575-a842-479c-af66-b445cc1708fd.png">
 
 # Files and Settings - GUI
 ## Input Directory Path
