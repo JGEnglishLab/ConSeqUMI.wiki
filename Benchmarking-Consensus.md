@@ -112,7 +112,7 @@ This option indicates the benchmark subsample step size for generating test cons
 
 Alternatively, end users can provide a list to specify the exact intervals that will be used by the program. This would need to be as a comma-separated list of integers. This For example, if the end user provided '10,25' for the benchmark interval, the program would ONLY generate sequences from subsamples of size 10 and 25.
 
-### Benchmark Intervals Requirements
+### Benchmark Subsample Sizes Requirements
 * Must be an integer.
 * Must be greater than 0.
 * If providing a list of intervals they must be separated by commas.
