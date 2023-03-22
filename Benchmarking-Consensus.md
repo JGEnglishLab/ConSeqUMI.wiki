@@ -49,7 +49,7 @@ options:
 ## GUI
 Here is what the GUI looks like, with descriptions provided below.
 
-<img width="486" alt="Screenshot 2023-03-21 at 9 39 58 AM" src="https://user-images.githubusercontent.com/11773171/226660015-a154af42-3faa-4541-8ead-8ec5abc074f6.png">
+![Screenshot 2023-03-22 at 9 14 45 AM](https://user-images.githubusercontent.com/11773171/226950763-9fe2fdd1-a6e9-437d-b641-e9085f0dc861.png)
 
 # Files and Settings - GUI
 ## Input Directory Path
@@ -106,13 +106,16 @@ There are three options provided. See [link to other wiki] for a description of 
 * lamassemble
 * medaka
 
-## Benchmark Intervals
-### Explanation of Benchmark Intervals Setting
+## Benchmark Subsample Sizes
+### Explanation of Benchmark Subsample Sizes setting
 This option indicates the benchmark subsample step size for generating test consensus sequences. By default this is 10, indicating that subsample sizes will be multiples of 10 after 1 (1, 10, 20 etc.). These will continue until the total number of reads is reached.
+
+Alternatively, end users can provide a list to specify the exact intervals that will be used by the program. This would need to be as a comma-separated list of integers. This For example, if the end user provided '10,25' for the benchmark interval, the program would ONLY generate sequences from subsamples of size 10 and 25.
 
 ### Benchmark Intervals Requirements
 * Must be an integer.
 * Must be greater than 0.
+* If providing a list of intervals they must be separated by commas.
 
 ## Iteration Number
 ### Explanation of Iteration Number Setting
