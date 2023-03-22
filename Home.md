@@ -14,3 +14,13 @@ ConSeqUMI Workflow Instructions:
 
 [Consensus Generation](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Consensus-Generation)
 
+ConSeqUMI uses specific settings for several other programs. Instructions for changing these settings:
+
+[Starcode Customization Instructions](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Starcode-Customization-Instructions)
+
+[Lamassemble Customization Instructions](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Lamassemble-Customization-Instructions)
+
+[Medaka Customization Instructions](https://github.com/JGEnglishLab/ConSeqUMI/wiki/Medaka-Customization-Instructions)
+
+
+
