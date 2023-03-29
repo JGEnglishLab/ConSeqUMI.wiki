@@ -7,43 +7,25 @@ The overall intent of ConSeqUMI is to generate consensus sequences of nanopore s
 
 ## Command Line Help Text
 ```
-usage: conseq benchmark [-h] -i INPUT -o OUTPUT [-r REFERENCE]
-                        [-c CONSENSUSALGORITHM] [-int INTERVALS]
-                        [-iter ITERATIONS]
+usage: conseq benchmark [-h] -i INPUT -o OUTPUT [-r REFERENCE] [-c CONSENSUSALGORITHM] [-int INTERVALS] [-iter ITERATIONS] [-p PROCESSNUM]
 
 options:
   -h, --help            show this help message and exit
   -i INPUT, --input INPUT
-                        Path to a fastq file. Note that the fastq file should
-                        contain sequences that contribute to a single
-                        consensus. If directing at the 'umi' command output,
-                        this will be in the 'bins' directory in the 'umi'
-                        command output.
+                        Path to a fastq file. Note that the fastq file should contain sequences that contribute to a single consensus. If directing at the 'umi' command output, this will be in the 'bins' directory in the 'umi' command output.
   -o OUTPUT, --output OUTPUT
-                        Path for folder output. Folder should not currently
-                        exist.
+                        Path for folder output. Folder should not currently exist.
   -r REFERENCE, --reference REFERENCE
-                        Path to a reference fasta file. The reads in the input
-                        file should create a consensus that matches the
-                        reference. If no file is provided, the reference
-                        consensus sequence will be generated using all of the
-                        input reads before benchmarking.
+                        Path to a reference fasta file. The reads in the input file should create a consensus that matches the reference. If no file is provided, the reference consensus sequence will be generated using all of the input reads before benchmarking.
   -c CONSENSUSALGORITHM, --consensusAlgorithm CONSENSUSALGORITHM
-                        An option between two consensus sequence algorithms.
-                        Default is a customized algorithm that relies on
-                        pairwise alignment, which can be slow for larger
-                        sequences. Options: pairwise (default), lamassemble
+                        An option between two consensus sequence algorithms. Default is a customized algorithm that relies on pairwise alignment, which can be slow for larger sequences. Options: pairwise (default), lamassemble
   -int INTERVALS, --intervals INTERVALS
-                        Intervals at which benchmarking standards are set.
-                        Default is 10. For example, at default, the program
-                        will select 10 random target sequences to generate a
-                        consensus sequence, then 20 etc.
+                        Intervals at which benchmarking standards are set. Default is 10. For example, at default, the program will select 10 random target sequences to generate a consensus sequence, then 20 etc. Users can also provide a comma-delimited list of integers
+                        to specify specific intervals. If provided '10,25' the program will only evaluate subsamples of sizes 10 and 25.
   -iter ITERATIONS, --iterations ITERATIONS
-                        Number of iterations that occur at each interval.
-                        Default is 100. For example, at default, the program
-                        will generate a consensus sequence 100 times from
-                        randomly selecting 10 sequences, then 100 times for 20
-                        sequences etc.
+                        Number of iterations that occur at each interval. Default is 100. For example, at default, the program will generate a consensus sequence 100 times from randomly selecting 10 sequences, then 100 times for 20 sequences etc.
+  -p PROCESSNUM, --processNum PROCESSNUM
+                        Number of processes to run. By default it will only use 1. If you enter a number beyond the number of processes your computer is capable of, the number of processes will automatically be set to the maximum level for your computer.
 ```
 
 ## GUI
@@ -122,5 +104,13 @@ Alternatively, end users can provide a list to specify the exact intervals that 
 This option indicates the number of times each interval will be repeated. By default this is 100. So in the case where the Benchmark Intervals is 10, then there will be 100 subsamplings of size 1, 10, 20 etc. each.
 
 ### Iteration Number Requirements
+* Must be an integer.
+* Must be greater than 0.
+
+## Process Number
+### Explanation of Process Number Setting
+Number of processes to run. By default it will only use 1. If you enter a number beyond the number of processes your computer is capable of, the number of processes will automatically be set to the maximum level for your computer.
+
+### Process Number Requirements
 * Must be an integer.
 * Must be greater than 0.
