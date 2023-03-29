@@ -49,7 +49,7 @@ options:
 ## GUI
 Here is what the GUI looks like, with descriptions provided below.
 
-![Screenshot 2023-03-22 at 9 14 45 AM](https://user-images.githubusercontent.com/11773171/226950763-9fe2fdd1-a6e9-437d-b641-e9085f0dc861.png)
+![Screenshot 2023-03-29 at 10 53 15 AM](https://user-images.githubusercontent.com/11773171/228620902-0bbd9196-68cd-431d-8da0-cbea05a7c4bb.png)
 
 # Files and Settings - GUI
 ## Input Directory Path
