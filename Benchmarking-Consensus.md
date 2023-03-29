@@ -109,7 +109,7 @@ This option indicates the number of times each interval will be repeated. By def
 
 ## Process Number
 ### Explanation of Process Number Setting
-Number of processes to run. By default it will only use 1. If you enter a number beyond the number of processes your computer is capable of, the number of processes will automatically be set to the maximum level for your computer.
+Number of processes to run. Various computers have the ability to run more than one process at the same time, substantially speeding up programs it runs. By default it will only use 1. If you enter a number beyond the number of processes your computer is capable of, the number of processes will automatically be set to the maximum level for your computer.
 
 ### Process Number Requirements
 * Must be an integer.
