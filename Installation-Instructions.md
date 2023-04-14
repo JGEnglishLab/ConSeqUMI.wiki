@@ -130,7 +130,7 @@ Every time you open a new terminal, you will need to re-activate the conda envir
 conda activate conseq
 ```
 
-Furthermore, if you are using medaka, you will need to start the python environment created above as well.
+Furthermore, if you are using medaka USING THE MAC INSTRUCTIONS ABOVE, you will need to start the python environment created above as well.
 
 ```
 cd [PATH TO MEDAKA DOWNLOAD]/medaka
