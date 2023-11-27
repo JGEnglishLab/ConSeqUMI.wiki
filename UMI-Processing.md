@@ -51,6 +51,8 @@ options:
                         Providing this option loosens front adapter
                         requirements and generally results in increased
                         quantity of UMIs and target sequences found.
+  -k, --keep            Set this flag to keep chimeras.
+
 ```
 
 ## GUI
