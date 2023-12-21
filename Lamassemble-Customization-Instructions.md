@@ -3,7 +3,7 @@ The program offers [lamassemble](https://gitlab.com/mcfrith/lamassemble/) as a c
 The settings for lamassemble are specified as the `lamassembleCommandLine` variable in the `ConSeqUMI/src/ConSeqUMI/consensus/config.py` file. _**The program will use this line to determine lamassemble settings, so if end users edit this line the changes will be reflected by ConSeqUMI.**_ At present, these settings are the following:
 
 ```
-lamassemble [PATH TO LAST-TRAIN FILE] --end -g60 -m 40
+lamassemble mat_path_filled_in_programmatically --end -g60 -m 40
 ```
 
 Note that the input parameter is provided by ConSeqUMI later. YOU SHOULD NOT ADD THIS to the config.py file.
